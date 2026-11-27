@@ -29,7 +29,6 @@ export default function PtMonoCasePage() {
     <ArchiveStudyCase
       title="PT Mono"
       intro="Исследование моноширинного шрифта через веб: его ровный ритм, технический характер и способность организовывать сложную информацию без визуального шума."
-      cover="/cases/vibecode/pt-mono.png"
       detailImage="/cases/vibecode/pt-mono-details.png"
       detailAlt="Начертания и особенности шрифта PT Mono"
       tags={['Учебный проект', 'НИУ ВШЭ', 'Типографика', 'HTML / CSS / JS']}

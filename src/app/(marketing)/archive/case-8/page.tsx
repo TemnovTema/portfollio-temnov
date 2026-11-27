@@ -29,7 +29,6 @@ export default function SamuraiCasePage() {
     <ArchiveStudyCase
       title="Путь самурая"
       intro="Сценический веб-опыт, в котором тема дисциплины раскрывается через три состояния: действие, дыхание и след. Пользователь не читает историю со стороны, а проходит её жестами."
-      cover="/cases/vibecode/samurai.png"
       detailImage="/cases/vibecode/samurai-details.png"
       detailAlt="Сцена с цитатой и переходом к интерактивной части проекта"
       tags={['Учебный проект', 'НИУ ВШЭ', 'Интерактивный плакат', 'HTML / CSS / JS']}

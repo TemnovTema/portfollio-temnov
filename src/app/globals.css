@@ -8,3 +8,17 @@
 ::selection {
   @apply bg-neutral-800;
 }
+
+.site-frame-header::before,
+.site-frame-header::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  background: radial-gradient(circle at bottom right, transparent 9.5px, #d8d8d8 10px);
+}
+
+.site-frame-header::before { left: 20px; }
+.site-frame-header::after { right: 20px; transform: scaleX(-1); }

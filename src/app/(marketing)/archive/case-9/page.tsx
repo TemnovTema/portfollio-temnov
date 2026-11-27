@@ -29,7 +29,6 @@ export default function WebPosterCasePage() {
     <ArchiveStudyCase
       title="Веб-плакат"
       intro="Цифровой плакат для школы DZEN, где айдентика дня открытых дверей раскрывается через крупную типографику, движение и интерактивную завесу из японских знаков."
-      cover="/cases/vibecode/web-poster.png"
       detailImage="/cases/vibecode/web-poster-mobile.png"
       detailAlt="Мобильная версия первого экрана веб-плаката DZEN"
       detailWidth={402}

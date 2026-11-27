@@ -65,7 +65,6 @@ export default function WebNovellaCasePage() {
     <ArchiveStudyCase
       title="Интерактивная веб-новелла"
       intro="Интерактивная веб-новелла, где читатель исследует бабушкин дом, принимает решения и собирает историю по фрагментам. Визуальный маршрут построен на системе генеративных сцен."
-      cover="/cases/vibecode/web-novella/scenes/scare-bad-v1.webp"
       tags={['Веб-новелла', 'Генеративные сцены', 'Narrative UX', 'HTML / CSS / JS']}
       sections={sections}
       liveUrl="https://temnovtema.github.io/web-novella/"

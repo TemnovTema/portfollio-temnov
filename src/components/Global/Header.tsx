@@ -6,11 +6,24 @@ import {AnimatePresence, motion} from 'framer-motion'
 import {Menu, Send, X} from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import {usePathname} from 'next/navigation'
 import {useLayoutEffect, useState} from 'react'
 
 import {HEADER_BOX} from '~/Global/Container'
 
 export default function Header() {
+  const pathname = usePathname()
+  if (pathname === '/' || pathname === '/about' || pathname === '/archive' || pathname.startsWith('/archive/case-')) {
+    return <header className="site-frame-header sticky top-0 z-50 bg-[#d8d8d8] text-black">
+      <nav aria-label="Основная навигация" className="mx-auto grid h-8 max-w-[42rem] grid-cols-3 items-center text-center font-mono text-sm lowercase">
+        {HEADER_DATA.LINKS.map(link => <Link className="hover:underline" key={link.to} href={link.to}>{link.label}</Link>)}
+      </nav>
+    </header>
+  }
+  return <GlassHeader />
+}
+
+function GlassHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useLayoutEffect(() => {

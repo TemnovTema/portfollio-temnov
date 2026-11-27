@@ -29,7 +29,6 @@ export default function NeuralEclipseCasePage() {
     <ArchiveStudyCase
       title="Нейросетевое затмение"
       intro="Редакционный веб-лонгрид об авторстве и ответственности в эпоху генеративных моделей. Философское эссе раскрывается через крупную типографику, три этические оптики и последовательный ритм чтения."
-      cover="/cases/vibecode/neural-eclipse/cover.png"
       tags={['Веб-лонгрид', 'Редакционный дизайн', 'Философия', 'AI и этика']}
       sections={sections}
       liveUrl="https://longreed.vercel.app/"

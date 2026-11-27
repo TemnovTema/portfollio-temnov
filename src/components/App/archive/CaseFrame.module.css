@@ -1,0 +1,97 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 0 20px 20px;
+  background: #d8d8d8;
+  --inset: clamp(18px, 3vw, 48px);
+}
+.cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  height: 100%;
+  min-height: 220px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+  grid-template-rows: minmax(min-content,1fr) minmax(100px,17svh);
+  gap: 10px;
+}
+@media (min-width:651px) {
+  .intro { min-height: calc(100dvh - 2rem); padding-bottom: 20px; }
+}
+.summary,.materials,.tags { border-radius: 10px; padding: clamp(16px,2vw,36px); }
+.summary { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: #de2428; color: #100e0d; }
+.summary h1 { font-size: clamp(28px,3.3vw,64px); font-weight: 600; line-height: 1; letter-spacing: -.05em; overflow-wrap: anywhere; }
+.summary p { margin-top: 12px; line-height: 1.25; }
+.summary dl { display: grid; gap: 12px; }
+.summary dt { font: 12px monospace; margin-bottom: 3px; }
+.materials { display: grid; align-content: center; justify-items: center; gap: 8px; color: white; background: #4116e9; }
+.materials a:hover { text-decoration: underline; }
+.tags { display:flex; flex-wrap:wrap; justify-content:flex-end; align-content:center; gap: 10px; background:#591819; color:white; }
+.tags,.materials { font: 13px/1.4 monospace; }
+@media(max-width:650px) {
+  .intro { grid-template-columns: minmax(0,1fr); grid-template-rows:auto; }
+  .cover { grid-row:1; aspect-ratio: 4/3; }
+  .tags { justify-content:flex-start; }
+}
+.cover figcaption {
+  position: absolute;
+  inset: 10px auto auto 10px;
+  padding: 4px 12px;
+  background: #dadada;
+  border-radius: 99px;
+  font: 12px/1.4 monospace;
+}
+.page main, .page main[class~="overflow-hidden"] > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 0;
+  min-width: 0;
+}
+.page main > *, .page main > div > section { margin-block: 0; }
+.page main > :is(header, section, div), .page main > div > section {
+  border-radius: 10px;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--inset);
+  background-color: #efefec;
+}
+.page main[class~="overflow-hidden"] > div { background: transparent; padding: 0; display: grid; gap: 10px; }
+.page main[class~="overflow-hidden"] > section { background-color: revert-layer; }
+.page main[class~="overflow-hidden"] > div:first-child > section:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  gap: clamp(16px, 2vw, 28px);
+  padding: var(--inset);
+}
+.page main[class~="overflow-hidden"] dl { padding-top: 16px; border-top: 1px solid #ccc; }
+.page main dl > div { min-width: 0; }
+.page main[class~="overflow-hidden"] > section > div { padding: 0; }
+.page main figure { border-radius: 10px; }
+.page main :is(dl,[class~="grid"]):not([aria-hidden]) { gap: 10px; }
+.page main section > article {
+  background: #fafaf7;
+  border-radius: 10px;
+  padding: var(--inset);
+  min-width: 0;
+}
+.page main h1 { font-size: clamp(38px, 7vw, 108px); }
+.page main h2 { font-size: clamp(24px, 3.4vw, 56px); }
+.page main section[aria-label]:has(> figure) {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+.page main section[aria-label] > figure { margin: 0; }
+@media (max-width: 900px) {
+  .page main section[aria-label]:has(> figure) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .page main section[aria-label]:has(> figure) { grid-template-columns: minmax(0,1fr); }
+}
+.page > section:last-child, .page > section:last-child > div { padding: 0; background: transparent; }

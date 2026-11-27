@@ -4,33 +4,13 @@ export const metadata = {
 }
 
 import Image from 'next/image'
-import Link from 'next/link'
-import {ArrowUpRight} from 'lucide-react'
 
 import {cn} from '@/lib/utils'
 import Container from '~/Global/Container'
 import ScrollProgress from '~~/research/ScrollProgress'
-import {BUTTON_SIZES, BUTTON_VARIANTS} from '~/UI/Button'
 
-const KODO_URL = 'https://kodo-media.vercel.app/profile'
-const KODO_PRD_URL = 'https://app.notion.com/p/3a76ff52ef1080ea972ccda39aea5d9b'
 
-const HERO_TAGS = ['AI-first', 'CustDev', 'Web', 'Branding']
 
-const META_ITEMS = [
-  {
-    label: 'Формат',
-    value: 'Веб-прототип, опубликован на Vercel',
-  },
-  {
-    label: 'Срок разработки',
-    value: 'Брендинг и исследование: 1 учебный модуль. Прототип: 14 дней',
-  },
-  {
-    label: 'Роль',
-    value: 'Продуктовый дизайн, брендинг и прототипирование',
-  },
-]
 
 const PIPELINE = [
   {
@@ -98,66 +78,6 @@ export default function CaseOnePage() {
 
       <main className="overflow-hidden">
         <Container variant="default">
-          <section className="flex min-h-[calc(100dvh-7rem)] flex-col justify-between gap-12 pb-16 pt-10 mob:min-h-0 mob:gap-10 mob:pb-12 mob:pt-5">
-            <div className="flex items-start justify-between gap-6">
-              <span>Продуктовый кейс</span>
-              <div className="flex flex-wrap justify-end gap-2">
-                {HERO_TAGS.map((tag) => (
-                  <span key={tag} className="rounded-full border border-black/13 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-black/58">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid items-end gap-10 lg:grid-cols-[1fr_24rem]">
-              <div>
-                <h1 className="text-[clamp(7rem,20vw,19rem)] font-semibold leading-[0.72] tracking-[-0.09em] text-black/85 mob:text-[28vw]">
-                  KODO
-                </h1>
-                <p className="mt-12 max-w-[31ch] text-[clamp(1.65rem,3vw,3.25rem)] leading-[1.08] tracking-[-0.04em] text-black/85 mob:mt-8 mob:text-2xl">
-                  Сообщество о вайбкодинге и AI-разработке.
-                </p>
-              </div>
-
-              <div className="space-y-7">
-                <p className="max-w-[34ch] text-lg leading-[1.45] text-black/58">
-                  Публикации, обсуждения, открытые ресурсы и небольшой инструмент для работы с промптами.
-                </p>
-
-                <div className="flex flex-col gap-2">
-                  <Link
-                    href={KODO_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={cn(BUTTON_VARIANTS.DEFAULT, BUTTON_VARIANTS.outline, BUTTON_SIZES.base, 'group w-full whitespace-nowrap rounded-full border-black bg-black text-white hover:border-black/75 hover:bg-black/75')}
-                  >
-                    <ArrowUpRight className="size-5 transition-transform duration-300 ease-out group-hover:rotate-12" strokeWidth={1.5} />
-                    Открыть KODO
-                  </Link>
-                  <Link
-                    href={KODO_PRD_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Открыть Product Requirements Document KODO в Notion"
-                    className={cn(BUTTON_VARIANTS.DEFAULT, BUTTON_VARIANTS.outline, BUTTON_SIZES.base, 'w-full whitespace-nowrap rounded-full border-black/15 bg-white/25 text-black hover:border-black/30 hover:bg-white/55')}
-                  >
-                    <Image src="/icons/notion.png" alt="" width={18} height={18} className="size-[18px] shrink-0 rounded-[3px]" />
-                    Product Requirements Document
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <dl className="grid gap-x-10 gap-y-7 border-t border-black/12 pt-6 lg:grid-cols-3">
-              {META_ITEMS.map((item) => (
-                <div key={item.label}>
-                  <dt className="font-mono text-xs uppercase tracking-[0.12em] text-black/36">{item.label}</dt>
-                  <dd className="mt-3 max-w-[32ch] text-base leading-[1.4] text-black/85">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
 
           <Visual
             src="/cases/kodo/community.jpg"
@@ -166,7 +86,7 @@ export default function CaseOnePage() {
             imageClassName="object-top"
           />
 
-          <section className="grid gap-12 py-36 lg:grid-cols-[1fr_1.1fr] lg:items-end mob:py-20">
+          <section className="grid gap-12 py-36 lg:grid-cols-2 lg:items-end mob:py-20">
             <SectionLabel>Поворот в концепции</SectionLabel>
             <div>
               <h2 className="max-w-[13ch] text-[clamp(3.4rem,7vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.06em] text-black/85 mob:text-[3.1rem]">
@@ -181,7 +101,7 @@ export default function CaseOnePage() {
 
         <section className="bg-[#5f8d52] py-24 text-[#0a0a0a] mob:py-14">
           <Container variant="default">
-            <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="grid gap-12 lg:grid-cols-2">
               <div className="flex flex-col justify-between gap-16">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-black/55">Контекст</p>
@@ -202,7 +122,7 @@ export default function CaseOnePage() {
               />
             </div>
 
-            <div className="mt-16 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div className="mt-16 grid gap-8 lg:grid-cols-2 lg:items-end">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-black/55">Ответ KODO</p>
               <p className="max-w-[31ch] text-[clamp(2.25rem,4.5vw,4.75rem)] leading-[1] tracking-[-0.05em]">
                 Объединить публикации, обсуждения и полезные ресурсы в одном сообществе.
@@ -213,7 +133,7 @@ export default function CaseOnePage() {
 
         <Container variant="default">
           <section className="py-36 mob:py-20">
-            <div className="grid gap-16 lg:grid-cols-[0.55fr_1.45fr]">
+            <div className="grid gap-16 lg:grid-cols-2">
               <div>
                 <SectionLabel>Пайплайн</SectionLabel>
                 <p className="mt-7 max-w-[31ch] text-xl leading-[1.5] text-black/58">
@@ -222,7 +142,7 @@ export default function CaseOnePage() {
               </div>
               <div className="grid gap-14">
                 {PIPELINE.map((item) => (
-                  <article key={item.title} className="grid gap-7 sm:grid-cols-[10rem_1fr] sm:items-center">
+                  <article key={item.title} className="grid gap-7 sm:grid-cols-2 sm:items-center">
                     <div className="grid h-24 grid-cols-4 grid-rows-3 gap-1.5" aria-hidden="true">
                       {item.blocks.map((block, index) => (
                         <span key={`${item.title}-${index}`} className={cn(item.color, block)} />
@@ -276,7 +196,7 @@ export default function CaseOnePage() {
               </h2>
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+            <div className="grid gap-5 lg:grid-cols-2">
               <Visual
                 src="/cases/kodo/community.jpg"
                 alt="Редакционные и пользовательские публикации в KODO"
@@ -299,7 +219,7 @@ export default function CaseOnePage() {
           </section>
 
           <section className="pb-36 mob:pb-20">
-            <div className="grid gap-10 lg:grid-cols-[0.55fr_1.45fr] lg:items-end">
+            <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
               <div>
                 <SectionLabel>Библиотека</SectionLabel>
                 <h2 className="mt-6 text-[clamp(3.5rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] text-black/85">
@@ -322,7 +242,7 @@ export default function CaseOnePage() {
 
         <section className="bg-[#a866a5] py-24 text-[#0a0a0a] mob:py-14">
           <Container variant="default">
-            <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
               <Visual
                 src="/cases/kodo/prompt-lab.jpg"
                 alt="Интерфейс Prompt Lab для структурирования задачи"
@@ -377,7 +297,7 @@ export default function CaseOnePage() {
 
         <section className="bg-[#c5ad0b] py-24 text-[#0a0a0a] mob:py-14">
           <Container variant="default">
-            <div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:items-end">
+            <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-black/55">Следующий шаг</p>
               <h2 className="max-w-[15ch] text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
                 Проверить, станет ли пользовательский контент причиной возвращаться в KODO

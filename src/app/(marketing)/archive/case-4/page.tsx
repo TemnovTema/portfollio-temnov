@@ -4,20 +4,11 @@ export const metadata = {
 }
 
 import Image from 'next/image'
-import Link from 'next/link'
-import {ArrowUpRight} from 'lucide-react'
 
 import {cn} from '@/lib/utils'
 import Container from '~/Global/Container'
 import ScrollProgress from '~~/research/ScrollProgress'
-import {BUTTON_SIZES, BUTTON_VARIANTS} from '~/UI/Button'
 
-const TAGS = ['Product Design', 'Next.js', 'Motion', 'Web']
-const META = [
-  {label: 'Формат', value: 'Личный цифровой продукт'},
-  {label: 'Роль', value: 'Продуктовый дизайн и разработка'},
-  {label: 'Стек', value: 'Next.js, React, TypeScript, MDX'},
-]
 const PIPELINE = [
   {title: 'Изучить рынок', text: 'Сравнил портфолио продуктовых и цифровых дизайнеров.', tone: 'bg-neutral-300'},
   {title: 'Собрать структуру', text: 'Спроектировал маршруты, архив и содержание кейсов.', tone: 'bg-neutral-500'},
@@ -44,43 +35,9 @@ export default function PortfolioCasePage() {
       <ScrollProgress />
       <main className="overflow-hidden">
         <Container variant="default">
-          <section className="flex min-h-[calc(100dvh-7rem)] flex-col justify-between gap-12 pb-16 pt-10 mob:min-h-0 mob:pb-12 mob:pt-5">
-            <div className="flex items-start justify-between gap-6 mob:flex-col">
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-black/46">Продуктовый кейс</span>
-              <div className="flex flex-wrap justify-end gap-2 mob:justify-start">
-                {TAGS.map((tag) => <span key={tag} className="rounded-full border border-black/13 px-3 py-1.5 font-mono text-xs uppercase text-black/58">{tag}</span>)}
-              </div>
-            </div>
 
-            <div className="grid items-end gap-10 lg:grid-cols-[1fr_24rem]">
-              <div>
-                <h1 className="text-[clamp(4.5rem,13vw,13rem)] font-semibold leading-[0.76] tracking-[-0.085em] text-black/85 mob:text-[10.4vw]">PORTFOLIO</h1>
-                <p className="mt-12 max-w-[26ch] text-[clamp(1.65rem,3vw,3.25rem)] leading-[1.08] tracking-[-0.04em] text-black/85 mob:mt-8 mob:text-2xl">
-                  Личный сайт как цифровой продукт.
-                </p>
-              </div>
-              <div className="space-y-7">
-                <p className="max-w-[34ch] text-lg leading-[1.45] text-black/58">Система, которая помогает выбрать релевантный проект, понять мой подход и перейти к контакту.</p>
-                <Link href="/" className={cn(BUTTON_VARIANTS.DEFAULT, BUTTON_VARIANTS.outline, BUTTON_SIZES.base, 'group w-full whitespace-nowrap rounded-full border-black bg-black text-white hover:border-black/75 hover:bg-black/75')}>
-                  <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-12" strokeWidth={1.5} />
-                  Открыть главную
-                </Link>
-              </div>
-            </div>
 
-            <dl className="grid gap-x-10 gap-y-7 border-t border-black/12 pt-6 lg:grid-cols-3">
-              {META.map((item) => (
-                <div key={item.label}>
-                  <dt className="font-mono text-xs uppercase tracking-[0.12em] text-black/36">{item.label}</dt>
-                  <dd className="mt-3 max-w-[32ch] text-base leading-[1.4] text-black/85">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <Visual src="/cases/portfolio/cover.png" alt="Обзор проектов личного портфолио" className="aspect-[1.486/1]" />
-
-          <section className="grid gap-12 py-36 lg:grid-cols-[1fr_1.1fr] lg:items-end mob:py-20">
+          <section className="grid gap-12 py-36 lg:grid-cols-2 lg:items-end mob:py-20">
             <Label>Цель</Label>
             <div>
               <h2 className="max-w-[13ch] text-[clamp(3.4rem,7vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.06em] text-black/85 mob:text-[3.1rem]">
@@ -95,7 +52,7 @@ export default function PortfolioCasePage() {
 
         <section className="bg-[#e8e8e3] py-24 text-[#080808] mob:py-14">
           <Container variant="default">
-            <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div className="grid gap-12 lg:grid-cols-2 lg:items-end">
               <div>
                 <Label dark>Контекст</Label>
                 <h2 className="mt-7 max-w-[10ch] text-[clamp(4rem,8vw,8rem)] font-semibold leading-[0.84] tracking-[-0.07em]">Портфолио конкурирует за внимание</h2>
@@ -108,14 +65,14 @@ export default function PortfolioCasePage() {
         </section>
 
         <Container variant="default">
-          <section className="grid gap-16 py-36 lg:grid-cols-[0.55fr_1.45fr] mob:py-20">
+          <section className="grid gap-16 py-36 lg:grid-cols-2 mob:py-20">
             <div>
               <Label>Пайплайн</Label>
               <p className="mt-7 max-w-[30ch] text-xl leading-[1.5] text-black/58">От анализа портфолио до работающей расширяемой системы.</p>
             </div>
             <div className="grid gap-14">
               {PIPELINE.map((item) => (
-                <article key={item.title} className="grid gap-7 sm:grid-cols-[10rem_1fr] sm:items-center">
+                <article key={item.title} className="grid gap-7 sm:grid-cols-2 sm:items-center">
                   <div className="grid h-24 grid-cols-4 grid-rows-3 gap-1.5" aria-hidden="true">
                     <span className={cn(item.tone, 'col-span-3')} />
                     <span className={cn(item.tone, 'col-start-2 col-span-2')} />
@@ -150,7 +107,7 @@ export default function PortfolioCasePage() {
           </section>
 
           <section className="pb-36 mob:pb-20">
-            <div className="grid gap-10 lg:grid-cols-[0.55fr_1.45fr] lg:items-end">
+            <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
               <div>
                 <Label>Архив</Label>
                 <h2 className="mt-6 text-[clamp(3.5rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] text-black/85">Два способа исследовать проекты</h2>
@@ -163,7 +120,7 @@ export default function PortfolioCasePage() {
 
         <section className="bg-[#e8e8e3] py-24 text-[#080808] mob:py-14">
           <Container variant="default">
-            <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
               <Visual src="/cases/portfolio/case.png" alt="Подробная страница продуктового кейса" className="aspect-[1.44/1]" />
               <div>
                 <Label dark>Система кейсов</Label>
@@ -175,7 +132,7 @@ export default function PortfolioCasePage() {
         </section>
 
         <Container variant="default">
-          <section className="grid gap-14 py-36 lg:grid-cols-[0.7fr_1.3fr] mob:py-20">
+          <section className="grid gap-14 py-36 lg:grid-cols-2 mob:py-20">
             <div>
               <Label>Технологии</Label>
               <h2 className="mt-6 max-w-[10ch] text-[clamp(3.25rem,6vw,6rem)] font-medium leading-[0.92] tracking-[-0.055em] text-black/85">Дизайн сразу проверяется кодом</h2>
@@ -196,7 +153,7 @@ export default function PortfolioCasePage() {
 
         <section className="bg-[#f0f0ec] py-24 text-[#080808] mob:py-14">
           <Container variant="default">
-            <div className="grid gap-10 lg:grid-cols-[0.4fr_1fr] lg:items-end">
+            <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
               <Label dark>Следующий вопрос</Label>
               <h2 className="max-w-[15ch] text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.06em]">Какие страницы и кейсы действительно приводят посетителя к контакту?</h2>
             </div>
