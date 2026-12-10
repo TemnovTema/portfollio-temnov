@@ -6,6 +6,11 @@
   background: #d8d8d8;
   --inset: clamp(18px, 3vw, 48px);
 }
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
 .cover {
   position: relative;
   overflow: hidden;

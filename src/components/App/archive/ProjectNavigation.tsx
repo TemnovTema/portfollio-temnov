@@ -30,7 +30,7 @@ export default function ProjectNavigation() {
   const next = PROJECTS[(currentIndex + 1) % PROJECTS.length]
 
   return (
-    <section className="mt-[10px]" aria-label="Навигация между проектами">
+    <section aria-label="Навигация между проектами">
         <nav className="grid grid-cols-1 gap-[10px] sm:grid-cols-3" aria-label="Перейти к соседнему проекту">
           <Link
             href={previous.href}

@@ -25,6 +25,6 @@ export default function CaseFrame({children}: {children: React.ReactNode}) {
       <nav className={styles.materials} aria-label="Материалы проекта">{intro.links.map(([label,url]) => <a key={url} href={url}>{label} ↗</a>)}</nav>
       <ul className={styles.tags}>{intro.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
     </header>
-    <div id="case-content">{children}</div>
+    <div id="case-content" className={styles.content}>{children}</div>
   </div>
 }
