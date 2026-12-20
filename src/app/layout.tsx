@@ -1,7 +1,6 @@
 export {metadata} from '@/lib/layout-config'
 import {geistMono, suisseIntl} from '@/lib/layout-config'
 import '@/app/globals.css'
-import {Toaster} from '~/UI/Sonner'
 
 export default function RootLayout({
   children,
@@ -13,7 +12,6 @@ export default function RootLayout({
       <body className={`${suisseIntl.variable} ${geistMono.variable} bg-black text-white font-sans antialiased`}>
         {children}
 
-        <Toaster richColors />
       </body>
     </html>
   )

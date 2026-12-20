@@ -18,9 +18,6 @@ export const BOX_STYLES = {
   },
 }
 
-export const HEADER_BOX = 'px-[10rem] lap:px-[2rem] mob:px-2'
-export const MINI_BLOCK = 'px-[42rem] lap:px-[25rem] mob:px-2'
-
 export default function Container({children, className, variant = 'default', as: Element = 'div'}: Props) {
   const {box, padding} = BOX_STYLES[variant]
 

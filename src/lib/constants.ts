@@ -22,5 +22,4 @@ export const HEADER_DATA = {
       external: false,
     },
   ],
-  MOBILE_LINKS: [],
 } as const
