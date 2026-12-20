@@ -1,11 +1,11 @@
-import ArchiveStudyCase from '~~/archive/ArchiveStudyCase'
+import CaseStudy from '~~/archive/CaseStudy'
 
 export const metadata = {
   title: 'PT Mono',
   description: 'Учебный веб-проект о моноширинном шрифте PT Mono, его ритме, характере и применении в цифровых интерфейсах.',
 }
 
-const sections = [
+const entries = [
   {
     title: 'Что это за проект',
     text: 'Одностраничный сайт о PT Mono, свободной моноширинной гарнитуре студии «Паратайп». Проект последовательно показывает историю шрифта, два начертания, особенности знаков и сценарии применения.',
@@ -24,16 +24,18 @@ const sections = [
   },
 ]
 
-export default function PtMonoCasePage() {
-  return (
-    <ArchiveStudyCase
-      title="PT Mono"
-      intro="Исследование моноширинного шрифта через веб: его ровный ритм, технический характер и способность организовывать сложную информацию без визуального шума."
-      detailImage="/cases/vibecode/pt-mono-details.png"
-      detailAlt="Начертания и особенности шрифта PT Mono"
-      tags={['Учебный проект', 'НИУ ВШЭ', 'Типографика', 'HTML / CSS / JS']}
-      sections={sections}
-      liveUrl="https://temnovtema.github.io/PTMONO.project/"
-    />
-  )
+const sections = entries.map(({title, text}, index) => ({
+  id: 'section-' + (index + 1),
+  label: title,
+  text,
+}))
+
+const media = {
+  id: 'gallery',
+  label: 'Детали проекта',
+  images: [{src: '/cases/vibecode/pt-mono-details.png', alt: 'Начертания и особенности шрифта PT Mono'}],
+}
+
+export default function ProjectPage() {
+  return <CaseStudy slug="case-7" sections={[...sections, media]}/>
 }

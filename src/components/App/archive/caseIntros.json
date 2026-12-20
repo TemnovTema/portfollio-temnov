@@ -48,18 +48,31 @@
     ],
     "tags": [
       "Product Design",
-      "Research",
       "Mobile",
-      "HSE"
+      "Web App",
+      "Landing Page",
+      "UX Research",
+      "JTBD",
+      "CJM",
+      "Story Mapping",
+      "User Flow",
+      "UX/UI",
+      "Prototyping",
+      "Design System",
+      "Typography",
+      "Onboarding",
+      "Vibe Coding",
+      "Productivity",
+      "Wellbeing"
     ],
     "links": [
       [
-        "Figma-прототип",
-        "https://www.figma.com/proto/6VFDiGAZw92boAhNjwkvMo/Tempo?node-id=29-4753"
+        "Файл Figma",
+        "https://www.figma.com/design/lBBGerWEOGtd2V0yDqxkpw/Tempo.Remake?node-id=295-29"
       ],
       [
-        "Полный кейс",
-        "https://nika-vitkovskaya-portfolio.vercel.app/cases/tempo"
+        "Веб-прототип",
+        "https://tempo-workshop.vercel.app/prototype/#signup"
       ]
     ]
   },

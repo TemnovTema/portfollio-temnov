@@ -1,4 +1,4 @@
-import ArchiveStudyCase from '~~/archive/ArchiveStudyCase'
+import CaseStudy from '~~/archive/CaseStudy'
 import SceneGallery from '~~/archive/SceneGallery'
 
 export const metadata = {
@@ -41,7 +41,7 @@ const scenes = sceneNames.map(([file, label]) => ({
   label,
 }))
 
-const sections = [
+const entries = [
   {
     title: 'Что это за проект',
     text: '«Назови меня бабушкой» — интерактивная хоррор-новелла на 8–10 минут. Читатель приезжает к пустому дому, находит письмо и постепенно понимает, что история замечает его решения раньше, чем он сам.',
@@ -60,16 +60,18 @@ const sections = [
   },
 ]
 
-export default function WebNovellaCasePage() {
-  return (
-    <ArchiveStudyCase
-      title="Интерактивная веб-новелла"
-      intro="Интерактивная веб-новелла, где читатель исследует бабушкин дом, принимает решения и собирает историю по фрагментам. Визуальный маршрут построен на системе генеративных сцен."
-      tags={['Веб-новелла', 'Генеративные сцены', 'Narrative UX', 'HTML / CSS / JS']}
-      sections={sections}
-      liveUrl="https://temnovtema.github.io/web-novella/"
-    >
-      <SceneGallery scenes={scenes} />
-    </ArchiveStudyCase>
-  )
+const sections = entries.map(({title, text}, index) => ({
+  id: 'section-' + (index + 1),
+  label: title,
+  text,
+}))
+
+const media = {
+  id: 'gallery',
+  label: 'Галерея сцен',
+  content: <SceneGallery scenes={scenes}/>,
+}
+
+export default function ProjectPage() {
+  return <CaseStudy slug="case-10" sections={[...sections, media]}/>
 }

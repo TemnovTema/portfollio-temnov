@@ -1,15 +1,9 @@
+import CaseStudy from '~~/archive/CaseStudy'
+
 export const metadata = {
   title: 'KODO — брендинг',
   description: 'Айдентика KODO: логотип, графическая система, печатные носители, наружная реклама, мерч и социальные сети.',
 }
-
-import Image from 'next/image'
-import Link from 'next/link'
-
-import Container from '~/Global/Container'
-import ScrollProgress from '~~/research/ScrollProgress'
-
-const KODO_SITE_URL = 'https://kodo-media.vercel.app/profile'
 
 const BRAND_ASSETS = [
   {src: '/cases/kodo-brand/logo.jpg', caption: 'Логотип', alt: 'Белый геометрический логотип KODO на тёмном фоне'},
@@ -30,95 +24,14 @@ const CONTENT_COVERS = [
   {src: '/cases/kodo-brand/cover-4.jpg', alt: 'Обложка контента KODO с кибернетической фигурой'},
 ] as const
 
+const sections = [
+  {id: 'identity', label: 'Система бренда', text: 'Геометрический логотип и модульная графика напоминают фрагменты кода. Система масштабируется от печатных носителей до наружной рекламы.', images: BRAND_ASSETS.slice(0, 3)},
+  {id: 'outdoor', label: 'Наружная реклама', images: BRAND_ASSETS.slice(3, 6)},
+  {id: 'merch', label: 'Мерч', images: BRAND_ASSETS.slice(6, 8)},
+  {id: 'social', label: 'Социальные сети и постер', images: BRAND_ASSETS.slice(8)},
+  {id: 'covers', label: 'Обложки публикаций', text: 'Модульная графика связывает материалы в серию, а персонажи помогают различать темы. Тот же визуальный язык используется на сайте KODO.', images: CONTENT_COVERS},
+]
 
-export default function KodoBrandPage() {
-  return (
-    <>
-      <ScrollProgress />
-
-      <Container as="main" variant="default" className="space-y-20 pb-32 mob:space-y-12 mob:pb-20">
-
-        <section className="grid grid-cols-2 gap-16 border-t border-black/12 pt-10 max-[900px]:grid-cols-1 max-[900px]:gap-8">
-          <h2 className="text-6xl font-medium leading-[0.95] tracking-[-0.045em] text-black/58 mob:text-4xl">Система бренда</h2>
-          <div className="max-w-[44rem] space-y-6 text-2xl leading-[1.35] text-black/85 mob:text-lg">
-            <p>Основа айдентики — геометрический логотип и модульная графика, напоминающая одновременно фрагменты кода, схему и развивающуюся цифровую структуру.</p>
-            <p className="text-black/46">Система масштабируется от небольших печатных форматов до наружной рекламы и сохраняет узнаваемый характер в мерче и социальных сетях.</p>
-          </div>
-        </section>
-
-        <section className="space-y-16 mob:space-y-8" aria-label="Носители фирменного стиля KODO">
-          {BRAND_ASSETS.map((asset, index) => (
-            <figure key={asset.src} className="space-y-3">
-              <div className="overflow-hidden rounded-[28px] border border-black/12 bg-[#1d1d1d] mob:rounded-2xl">
-                <Image
-                  src={asset.src}
-                  alt={asset.alt}
-                  width={2400}
-                  height={1701}
-                  priority={index === 0}
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="flex justify-between font-mono text-xs uppercase tracking-[0.12em] text-black/36">
-                <span>{asset.caption}</span>
-                <span>{String(index + 1).padStart(2, '0')} / {String(BRAND_ASSETS.length).padStart(2, '0')}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </section>
-
-        <section className="space-y-10 border-t border-black/12 pt-10 mob:space-y-7">
-          <div className="grid grid-cols-2 gap-16 max-[900px]:grid-cols-1 max-[900px]:gap-5">
-            <h2 className="max-w-[9ch] text-6xl font-medium leading-[0.95] tracking-[-0.045em] text-black/58 mob:text-4xl">
-              Обложки для контента
-            </h2>
-            <p className="max-w-[42ch] text-xl leading-[1.4] text-black/46 mob:text-base">
-              Единая серия обложек для публикаций и образовательных материалов KODO. Модульная графика связывает разные темы, а персонажи помогают быстро различать содержание.
-            </p>
-          </div>
-
-          <div className="overflow-hidden rounded-[28px] border border-black/12 bg-[#1d1d1d] p-3 mob:rounded-2xl mob:p-2">
-            <div className="grid grid-cols-3 gap-3 mob:grid-cols-1 mob:gap-2">
-              {CONTENT_COVERS.map((cover, index) => (
-                <figure key={cover.src} className="group relative overflow-hidden rounded-[18px] bg-[#282828] mob:rounded-xl">
-                  <Image
-                    src={cover.src}
-                    alt={cover.alt}
-                    width={1600}
-                    height={900}
-                    className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 font-mono text-[11px] uppercase tracking-[0.12em] text-white/70">
-                    <span>Обложка</span>
-                    <span>0{index + 1}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="flex min-h-[30rem] flex-col items-start justify-between gap-16 border-t border-black/12 pt-10 mob:min-h-0">
-          <div className="space-y-5">
-            <div className="font-mono text-xs uppercase tracking-[0.14em] text-black/36">Digital product</div>
-            <h2 className="max-w-[16ch] text-6xl font-medium leading-[0.96] tracking-[-0.045em] text-black/85 mob:text-4xl">
-              Для KODO также разработан сайт
-            </h2>
-            <p className="max-w-[42ch] text-xl leading-[1.4] text-black/46 mob:text-base">
-              Айдентика продолжается в цифровом продукте: интерфейс использует тот же визуальный язык, типографику и принципы модульной композиции.
-            </p>
-          </div>
-
-          <Link
-            href={KODO_SITE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-white bg-white px-7 py-4 font-mono text-sm uppercase tracking-[0.08em] text-black transition-transform duration-200 active:scale-[0.98]"
-          >
-            Открыть сайт KODO ↗
-          </Link>
-        </section>
-      </Container>
-    </>
-  )
+export default function ProjectPage() {
+  return <CaseStudy slug="case-13" sections={sections}/>
 }

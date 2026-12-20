@@ -1,11 +1,11 @@
-import ArchiveStudyCase from '~~/archive/ArchiveStudyCase'
+import CaseStudy from '~~/archive/CaseStudy'
 
 export const metadata = {
   title: 'Путь самурая',
   description: 'Учебный интерактивный веб-плакат о дисциплине, действии, дыхании и следе.',
 }
 
-const sections = [
+const entries = [
   {
     title: 'Что это за проект',
     text: 'Интерактивный веб-плакат, устроенный как короткий цифровой ритуал. Вместо линейного рассказа пользователь проходит три сцены: выполняет действие, выдерживает цикл дыхания и оставляет собственный след.',
@@ -24,16 +24,18 @@ const sections = [
   },
 ]
 
-export default function SamuraiCasePage() {
-  return (
-    <ArchiveStudyCase
-      title="Путь самурая"
-      intro="Сценический веб-опыт, в котором тема дисциплины раскрывается через три состояния: действие, дыхание и след. Пользователь не читает историю со стороны, а проходит её жестами."
-      detailImage="/cases/vibecode/samurai-details.png"
-      detailAlt="Сцена с цитатой и переходом к интерактивной части проекта"
-      tags={['Учебный проект', 'НИУ ВШЭ', 'Интерактивный плакат', 'HTML / CSS / JS']}
-      sections={sections}
-      liveUrl="https://temnovtema.github.io/samurai3modul/"
-    />
-  )
+const sections = entries.map(({title, text}, index) => ({
+  id: 'section-' + (index + 1),
+  label: title,
+  text,
+}))
+
+const media = {
+  id: 'gallery',
+  label: 'Детали проекта',
+  images: [{src: '/cases/vibecode/samurai-details.png', alt: 'Сцена с цитатой и переходом к интерактивной части проекта'}],
+}
+
+export default function ProjectPage() {
+  return <CaseStudy slug="case-8" sections={[...sections, media]}/>
 }

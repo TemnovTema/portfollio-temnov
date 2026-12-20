@@ -1,11 +1,11 @@
-import ArchiveStudyCase from '~~/archive/ArchiveStudyCase'
+import CaseStudy from '~~/archive/CaseStudy'
 
 export const metadata = {
   title: 'Нейросетевое затмение',
   description: 'Редакционный веб-лонгрид об авторстве, ответственности и роли нейросетей в философском мышлении.',
 }
 
-const sections = [
+const entries = [
   {
     title: 'Что это за проект',
     text: '«Нейросетевое затмение» — философский веб-лонгрид о том, может ли текст, созданный с участием нейросети, стать результатом самостоятельного мышления. Материал последовательно отделяет техническую генерацию аргумента от авторства и ответственности за сказанное.',
@@ -24,14 +24,12 @@ const sections = [
   },
 ]
 
-export default function NeuralEclipseCasePage() {
-  return (
-    <ArchiveStudyCase
-      title="Нейросетевое затмение"
-      intro="Редакционный веб-лонгрид об авторстве и ответственности в эпоху генеративных моделей. Философское эссе раскрывается через крупную типографику, три этические оптики и последовательный ритм чтения."
-      tags={['Веб-лонгрид', 'Редакционный дизайн', 'Философия', 'AI и этика']}
-      sections={sections}
-      liveUrl="https://longreed.vercel.app/"
-    />
-  )
+const sections = entries.map(({title, text}, index) => ({
+  id: 'section-' + (index + 1),
+  label: title,
+  text,
+}))
+
+export default function ProjectPage() {
+  return <CaseStudy slug="case-14" sections={sections}/>
 }

@@ -1,12 +1,9 @@
+import CaseStudy from '~~/archive/CaseStudy'
+
 export const metadata = {
   title: 'Серия плакатов. Дзен',
   description: 'Типографическая и графическая серия плакатов для школы новых самураев «Дзен».',
 }
-
-import Image from 'next/image'
-
-import Container from '~/Global/Container'
-import ScrollProgress from '~~/research/ScrollProgress'
 
 const POSTERS = [
   {
@@ -36,35 +33,12 @@ const POSTERS = [
   },
 ] as const
 
+const sections = POSTERS.map((poster, index) => ({
+  id: 'series-' + (index + 1),
+  label: poster.caption,
+  images: [{src: poster.src, alt: poster.alt}],
+}))
 
-export default function DzenPostersPage() {
-  return (
-    <>
-      <ScrollProgress />
-
-      <Container as="main" variant="default" className="space-y-20 pb-32 mob:space-y-12 mob:pb-20">
-
-        <section className="space-y-16 mob:space-y-8" aria-label="Плакаты серии Дзен">
-          {POSTERS.map((poster, index) => (
-            <figure key={poster.src} className="space-y-3">
-              <div className="overflow-hidden rounded-[28px] border border-black/12 bg-[#111] mob:rounded-2xl">
-                <Image
-                  src={poster.src}
-                  alt={poster.alt}
-                  width={2400}
-                  height={1701}
-                  priority={index === 0}
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="flex justify-between font-mono text-xs uppercase tracking-[0.12em] text-black/36">
-                <span>{poster.caption}</span>
-                <span>{String(index + 1).padStart(2, '0')} / {String(POSTERS.length).padStart(2, '0')}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </section>
-      </Container>
-    </>
-  )
+export default function ProjectPage() {
+  return <CaseStudy slug="case-12" sections={sections}/>
 }

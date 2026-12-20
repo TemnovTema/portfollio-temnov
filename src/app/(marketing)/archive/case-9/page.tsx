@@ -1,11 +1,11 @@
-import ArchiveStudyCase from '~~/archive/ArchiveStudyCase'
+import CaseStudy from '~~/archive/CaseStudy'
 
 export const metadata = {
   title: 'Веб-плакат DZEN',
   description: 'Учебный веб-плакат дня открытых дверей школы восточных практик DZEN.',
 }
 
-const sections = [
+const entries = [
   {
     title: 'Что это за проект',
     text: 'Промо-сайт дня открытых дверей вымышленной школы DZEN. Страница работает как веб-плакат: знакомит с характером школы, приглашает изучить программу и представляет четыре направления практики.',
@@ -24,19 +24,18 @@ const sections = [
   },
 ]
 
-export default function WebPosterCasePage() {
-  return (
-    <ArchiveStudyCase
-      title="Веб-плакат"
-      intro="Цифровой плакат для школы DZEN, где айдентика дня открытых дверей раскрывается через крупную типографику, движение и интерактивную завесу из японских знаков."
-      detailImage="/cases/vibecode/web-poster-mobile.png"
-      detailAlt="Мобильная версия первого экрана веб-плаката DZEN"
-      detailWidth={402}
-      detailHeight={874}
-      detailClassName="mx-auto max-w-[28rem]"
-      tags={['Учебный проект', 'НИУ ВШЭ', 'Веб-плакат', 'HTML / CSS / JS']}
-      sections={sections}
-      liveUrl="https://temnovtema.github.io/dzen.poster.m2/"
-    />
-  )
+const sections = entries.map(({title, text}, index) => ({
+  id: 'section-' + (index + 1),
+  label: title,
+  text,
+}))
+
+const media = {
+  id: 'gallery',
+  label: 'Детали проекта',
+  images: [{src: '/cases/vibecode/web-poster-mobile.png', alt: 'Мобильная версия первого экрана веб-плаката DZEN'}],
+}
+
+export default function ProjectPage() {
+  return <CaseStudy slug="case-9" sections={[...sections, media]}/>
 }

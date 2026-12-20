@@ -1,165 +1,111 @@
+import CaseStudy from '~~/archive/CaseStudy'
+
 export const metadata = {
   title: 'Портфолио как цифровой продукт',
   description: 'Продуктовый кейс личного сайта-портфолио: структура, типографика, функции и frontend-реализация.',
 }
 
-import Image from 'next/image'
-
-import {cn} from '@/lib/utils'
-import Container from '~/Global/Container'
-import ScrollProgress from '~~/research/ScrollProgress'
-
-const PIPELINE = [
-  {title: 'Изучить рынок', text: 'Сравнил портфолио продуктовых и цифровых дизайнеров.', tone: 'bg-neutral-300'},
-  {title: 'Собрать структуру', text: 'Спроектировал маршруты, архив и содержание кейсов.', tone: 'bg-neutral-500'},
-  {title: 'Создать систему', text: 'Разработал типографику, компоненты и адаптивные правила.', tone: 'bg-neutral-300'},
-  {title: 'Реализовать в коде', text: 'Собрал сайт на Next.js и настроил публикацию через Vercel.', tone: 'bg-white'},
+const parts = [
+  {
+    name: "Задача",
+    chapters: [
+      {
+        id: "section-1",
+        label: "Цель",
+        title: "Объяснить подход за несколько минут",
+        text: "HR, лид-дизайнер или заказчик должен быстро увидеть специализацию, уровень работ, личный вклад и следующий шаг."
+      },
+      {
+        id: "section-2",
+        label: "Контекст",
+        title: "Портфолио конкурирует за внимание",
+        text: "Длинные тексты, скрытая навигация и декоративные мокапы мешают понять, что именно сделал дизайнер и зачем."
+      }
+    ]
+  },
+  {
+    name: "Процесс",
+    chapters: [
+      {
+        id: "section-3",
+        label: "Этапы работы",
+        title: "От исследования до публикации",
+        text: "Сравнил портфолио продуктовых и цифровых дизайнеров.\n\nСпроектировал маршруты, архив и содержание кейсов.\n\nРазработал типографику, компоненты и адаптивные правила.\n\nСобрал сайт на Next.js и настроил публикацию через Vercel."
+      },
+      {
+        id: "section-4",
+        label: "Исследование",
+        title: "Сравнительный обзор вместо догадок",
+        text: "В сравнительном обзоре я смотрел, как быстро можно понять специализацию и вклад автора. На одних сайтах это видно уже по подборке работ, на других приходится искать ответ за эффектами и длинными описаниями."
+      }
+    ]
+  },
+  {
+    name: "Структура сайта",
+    chapters: [
+      {
+        id: "section-5",
+        label: "Главная",
+        title: "Первое впечатление ведёт к работе",
+        text: "Четыре обложки ведут прямо к подробным проектам. Остальные работы доступны через архив.",
+        images: [
+          {
+            src: "/cases/portfolio/home.png",
+            alt: "Главная страница портфолио"
+          }
+        ]
+      },
+      {
+        id: "section-6",
+        label: "Архив",
+        title: "Все работы в одной сетке",
+        text: "На главной — четыре выбранные работы. В архиве можно просмотреть все обложки и открыть любой кейс напрямую.",
+        images: [
+          {
+            src: "/cases/portfolio/archive.png",
+            alt: "Архив проектов портфолио"
+          }
+        ]
+      },
+      {
+        id: "section-7",
+        label: "Страницы кейсов",
+        title: "Одна структура. Разная драматургия.",
+        text: "Переиспользуемые компоненты удерживают качество, а каждый проект сохраняет собственный визуальный язык.",
+        images: [
+          {
+            src: "/cases/portfolio/case.png",
+            alt: "Подробная страница продуктового кейса"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Реализация",
+    chapters: [
+      {
+        id: "section-8",
+        label: "Технологии",
+        title: "Дизайн сразу проверяется кодом",
+        text: "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · MDX · Motion · GitHub · Vercel"
+      },
+      {
+        id: "section-9",
+        label: "Результат",
+        title: "Опубликованный продукт",
+        text: "Основные маршруты, адаптивная версия и кейсы реализованы. Система продолжает развиваться вместе с новыми работами."
+      },
+      {
+        id: "section-10",
+        label: "Следующий шаг",
+        title: "Какие страницы и кейсы действительно приводят посетителя к контакту?",
+        text: "Для проверки важно проследить путь от выбранной работы до страницы «Обо мне» и перехода к контакту."
+      }
+    ]
+  }
 ]
-const TECH = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'MDX', 'Motion', 'GitHub', 'Vercel']
 
-function Visual({src, alt, className, imageClassName}: {src: string; alt: string; className?: string; imageClassName?: string}) {
-  return (
-    <figure className={cn('group relative overflow-hidden rounded-[28px] bg-[#111] mob:rounded-2xl', className)}>
-      <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 90vw" className={cn('object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]', imageClassName)} />
-    </figure>
-  )
-}
-
-function Label({children, dark = false}: {children: React.ReactNode; dark?: boolean}) {
-  return <p className={cn('font-mono text-xs uppercase tracking-[0.14em]', dark ? 'text-black/55' : 'text-black/46')}>{children}</p>
-}
-
-export default function PortfolioCasePage() {
-  return (
-    <>
-      <ScrollProgress />
-      <main className="overflow-hidden">
-        <Container variant="default">
-
-
-          <section className="grid gap-12 py-36 lg:grid-cols-2 lg:items-end mob:py-20">
-            <Label>Цель</Label>
-            <div>
-              <h2 className="max-w-[13ch] text-[clamp(3.4rem,7vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.06em] text-black/85 mob:text-[3.1rem]">
-                Объяснить подход за несколько минут
-              </h2>
-              <p className="mt-9 max-w-[38ch] text-xl leading-[1.5] text-black/58 mob:text-lg">
-                HR, лид-дизайнер или заказчик должен быстро увидеть специализацию, уровень работ, личный вклад и следующий шаг.
-              </p>
-            </div>
-          </section>
-        </Container>
-
-        <section className="bg-[#e8e8e3] py-24 text-[#080808] mob:py-14">
-          <Container variant="default">
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-end">
-              <div>
-                <Label dark>Контекст</Label>
-                <h2 className="mt-7 max-w-[10ch] text-[clamp(4rem,8vw,8rem)] font-semibold leading-[0.84] tracking-[-0.07em]">Портфолио конкурирует за внимание</h2>
-              </div>
-              <p className="max-w-[34ch] text-xl leading-[1.45] text-black/70 mob:text-lg">
-                Длинные тексты, скрытая навигация и декоративные мокапы мешают понять, что именно сделал дизайнер и зачем.
-              </p>
-            </div>
-          </Container>
-        </section>
-
-        <Container variant="default">
-          <section className="grid gap-16 py-36 lg:grid-cols-2 mob:py-20">
-            <div>
-              <Label>Пайплайн</Label>
-              <p className="mt-7 max-w-[30ch] text-xl leading-[1.5] text-black/58">От анализа портфолио до работающей расширяемой системы.</p>
-            </div>
-            <div className="grid gap-14">
-              {PIPELINE.map((item) => (
-                <article key={item.title} className="grid gap-7 sm:grid-cols-2 sm:items-center">
-                  <div className="grid h-24 grid-cols-4 grid-rows-3 gap-1.5" aria-hidden="true">
-                    <span className={cn(item.tone, 'col-span-3')} />
-                    <span className={cn(item.tone, 'col-start-2 col-span-2')} />
-                    <span className={cn(item.tone, 'col-span-1')} />
-                  </div>
-                  <div>
-                    <h2 className="text-[clamp(2.25rem,4vw,4.5rem)] leading-[0.95] tracking-[-0.05em] text-black/85">{item.title}</h2>
-                    <p className="mt-4 max-w-[36ch] text-lg leading-[1.5] text-black/46">{item.text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        </Container>
-
-        <section className="bg-[#bfc1bd] py-24 text-[#080808] mob:py-14">
-          <Container variant="default">
-            <Label dark>Исследование</Label>
-            <h2 className="mt-7 max-w-[13ch] text-[clamp(4rem,8vw,8rem)] font-semibold leading-[0.85] tracking-[-0.07em]">Сравнительный обзор вместо догадок</h2>
-            <div className="mt-16 grid gap-10 text-[clamp(1.8rem,3.5vw,3.75rem)] leading-[1.05] tracking-[-0.04em] lg:grid-cols-2">
-              <p>Сильные сайты быстро показывают специализацию и отобранные кейсы.</p>
-              <p>Слабые прячут вклад автора за эффектами и длинными описаниями.</p>
-            </div>
-          </Container>
-        </section>
-
-        <Container variant="default">
-          <section className="py-36 mob:py-20">
-            <Label>Главная</Label>
-            <h2 className="mt-7 max-w-[12ch] text-[clamp(3.5rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] text-black/85">Первое впечатление ведёт к работе</h2>
-            <Visual src="/cases/portfolio/home.png" alt="Главная страница портфолио" className="mt-12 aspect-[1.44/1]" imageClassName="object-top" />
-          </section>
-
-          <section className="pb-36 mob:pb-20">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
-              <div>
-                <Label>Архив</Label>
-                <h2 className="mt-6 text-[clamp(3.5rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] text-black/85">Два способа исследовать проекты</h2>
-                <p className="mt-8 max-w-[34ch] text-xl leading-[1.5] text-black/58 mob:text-lg">Папки дают понятные категории, а дашборд позволяет свободно просматривать всю коллекцию.</p>
-              </div>
-              <Visual src="/cases/portfolio/archive.png" alt="Архив проектов портфолио" className="aspect-[1.44/1]" />
-            </div>
-          </section>
-        </Container>
-
-        <section className="bg-[#e8e8e3] py-24 text-[#080808] mob:py-14">
-          <Container variant="default">
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-              <Visual src="/cases/portfolio/case.png" alt="Подробная страница продуктового кейса" className="aspect-[1.44/1]" />
-              <div>
-                <Label dark>Система кейсов</Label>
-                <h2 className="mt-6 text-[clamp(3.5rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em]">Одна структура. Разная драматургия.</h2>
-                <p className="mt-8 max-w-[33ch] text-xl leading-[1.5] text-black/70 mob:text-lg">Переиспользуемые компоненты удерживают качество, а каждый проект сохраняет собственный визуальный язык.</p>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        <Container variant="default">
-          <section className="grid gap-14 py-36 lg:grid-cols-2 mob:py-20">
-            <div>
-              <Label>Технологии</Label>
-              <h2 className="mt-6 max-w-[10ch] text-[clamp(3.25rem,6vw,6rem)] font-medium leading-[0.92] tracking-[-0.055em] text-black/85">Дизайн сразу проверяется кодом</h2>
-            </div>
-            <div className="flex flex-wrap content-end gap-x-4 gap-y-3 text-[clamp(1.8rem,3.5vw,3.75rem)] leading-[1.05] tracking-[-0.04em] text-black/85">
-              {TECH.map((item) => <span key={item}>{item}</span>)}
-            </div>
-          </section>
-
-          <section className="grid gap-14 pb-36 lg:grid-cols-2 mob:pb-20">
-            <div>
-              <Label>Статус</Label>
-              <h2 className="mt-6 max-w-[11ch] text-[clamp(3.25rem,6vw,6rem)] font-medium leading-[0.92] tracking-[-0.055em] text-black/85">Опубликованный продукт</h2>
-            </div>
-            <p className="self-end max-w-[39ch] text-xl leading-[1.5] text-black/58 mob:text-lg">Основные маршруты, адаптивная версия и кейсы реализованы. Система продолжает развиваться вместе с новыми работами.</p>
-          </section>
-        </Container>
-
-        <section className="bg-[#f0f0ec] py-24 text-[#080808] mob:py-14">
-          <Container variant="default">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
-              <Label dark>Следующий вопрос</Label>
-              <h2 className="max-w-[15ch] text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.06em]">Какие страницы и кейсы действительно приводят посетителя к контакту?</h2>
-            </div>
-          </Container>
-        </section>
-      </main>
-    </>
-  )
+export default function ProjectPage() {
+  return <CaseStudy slug="case-4" parts={parts}/>
 }
