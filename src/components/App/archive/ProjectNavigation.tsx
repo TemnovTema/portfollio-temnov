@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 
 const PROJECTS = [
+  {href: '/archive/case-15', title: 'Homo Artificialis'},
   {href: '/archive/case-1', title: 'KODO. Сообщество о вайбкодинге'},
   {href: '/archive/case-2', title: 'Темпо'},
   {href: '/archive/case-3', title: 'DZEN'},

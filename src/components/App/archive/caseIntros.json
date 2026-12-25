@@ -1,4 +1,11 @@
 {
+  "case-15": {
+    "tags": ["Генерация видео", "Короткометражный фильм", "Научная фантастика"],
+    "links": [
+      ["Смотреть фильм", "#film"],
+      ["Открыть в Kinescope", "https://kinescope.io/0L8mL7KamHWoioXeETpaM4"]
+    ]
+  },
   "case-1": {
     "facts": [
       [

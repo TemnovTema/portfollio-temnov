@@ -14,11 +14,21 @@ export type SocialsItem = {
   title?: string
   content: string[]
   image?: string
+  caseImage?: string
   video?: string
   gallery?: string[]
 }
 
 export const ITEMS: SocialsItem[] = [
+  {
+    slug: 'case-15',
+    source: 'product',
+    title: 'Homo Artificialis',
+    link: '/archive/case-15',
+    image: '/cases/homo-artificialis/cover.jpg',
+    caseImage: '/cases/homo-artificialis/poster.jpg',
+    content: ['Короткометражный научно-фантастический фильм о взаимоотношениях творения и Создателя, рассказанный от лица искусственного интеллекта.'],
+  },
   {
     slug: 'case-1',
     source: 'launches',
