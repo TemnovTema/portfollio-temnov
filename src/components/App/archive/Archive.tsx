@@ -10,15 +10,17 @@ import intros from './caseIntros.json'
 import ProjectGrid from './ProjectGrid'
 import styles from './Archive.module.css'
 
+// The first case supplies the cover; previews and feeds retain archive order.
 const folders = [
-  {id: 'product', name: 'Продукт', cases: [1, 2, 3, 4]},
-  {id: 'webcoding', name: 'Webcoding', cases: [7, 8, 9, 10, 14]},
+  {id: 'product', name: 'Продукт', cases: [2, 1, 3, 4]},
+  {id: 'webcoding', name: 'Webcoding', cases: [8, 7, 9, 10, 14]},
   {id: 'branding', name: 'Брендинг', cases: [13, 12]},
-  {id: 'experiments', name: 'Эксперименты', cases: [6, 10, 11]},
+  {id: 'experiments', name: 'Эксперименты', cases: [10, 6, 11]},
   {id: 'video', name: 'Генерация видео', cases: [15]},
   {id: 'other', name: 'Другое', cases: [11, 14]},
 ].map(folder => ({
   ...folder,
+  cover: folder.id === 'video' ? '/folder-back.png' : ITEMS.find(item => item.slug === 'case-' + folder.cases[0])?.image,
   items: ITEMS.filter(item => folder.cases.some(id => item.slug === 'case-' + id)),
 }))
 
@@ -32,10 +34,13 @@ function tags(item: SocialsItem) {
   return intros[item.slug as keyof typeof intros]?.tags ?? []
 }
 
-function FolderCard({name, items, open}: {name: string; items: SocialsItem[]; open: () => void}) {
+function FolderCard({name, items, cover, open}: {name: string; items: SocialsItem[]; cover?: string; open: () => void}) {
   const count = items.length
   return <button className={styles.folder} onClick={open}>
-    <span className={styles.back}/>
+    <span className={styles.back}>
+      {cover && <Image src={cover} alt="" fill sizes="(min-width:1024px) 33vw, 100vw"
+        className={cover === '/folder-back.png' ? 'object-fill' : 'object-cover'}/>}
+    </span>
     <span className={styles.previews} aria-hidden>
       {items.slice(0, 4).map(item => (
         <span key={item.slug}>

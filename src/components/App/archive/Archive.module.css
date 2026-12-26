@@ -44,7 +44,7 @@
 }
 .back, .glass, .previews { position: absolute; inset: 0; pointer-events: none; }
 .back {
-  background: url('/folder-back.png') center / 100% 100% no-repeat;
+  mask: url('/folder-back.png') center / 100% 100% no-repeat;
   clip-path: inset(0 0 22% round 0 0 8cqw 8cqw);
   transition: transform .32s ease-out;
 }
