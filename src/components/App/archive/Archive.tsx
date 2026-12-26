@@ -37,7 +37,7 @@ function FolderCard({name, items, open}: {name: string; items: SocialsItem[]; op
   return <button className={styles.folder} onClick={open}>
     <span className={styles.back}/>
     <span className={styles.previews} aria-hidden>
-      {items.slice(0, 3).map(item => (
+      {items.slice(0, 4).map(item => (
         <span key={item.slug}>
           {item.image && <Image src={item.image} alt="" fill sizes="(min-width:1024px) 22vw, 65vw" className="object-cover"/>}
           {item.video && <video src={item.video} muted playsInline preload="metadata" className="size-full object-cover"/>}
