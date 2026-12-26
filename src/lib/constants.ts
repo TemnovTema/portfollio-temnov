@@ -2,7 +2,7 @@ export const WEBSITE_PATHS = {
   home: '/',
   archive: '/archive',
   about: '/about',
-}
+} as const
 
 export const HEADER_DATA = {
   LINKS: [

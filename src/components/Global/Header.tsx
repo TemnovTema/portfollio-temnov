@@ -1,12 +1,23 @@
+'use client'
+
 import Link from 'next/link'
+import {usePathname} from 'next/navigation'
+import {House, Folder, UserRound} from 'lucide-react'
 import {HEADER_DATA} from '@/lib/constants'
 
+const icons = {'/': House, '/archive': Folder, '/about': UserRound}
+
 export default function Header() {
+  const path = usePathname()
   return (
-    <header className="site-frame-header sticky top-0 z-50 bg-[#d8d8d8] text-black">
-      <nav aria-label="Основная навигация" className="mx-auto grid h-8 max-w-[42rem] grid-cols-3 items-center text-center font-mono text-sm lowercase">
-        {HEADER_DATA.LINKS.map(link => <Link className="hover:underline" key={link.to} href={link.to}>{link.label}</Link>)}
-      </nav>
-    </header>
+    <nav aria-label="Основная навигация" className="site-dock">
+      {HEADER_DATA.LINKS.map(({to, label}) => {
+        const Icon = icons[to]
+        const active = path === to || path.startsWith(to + '/')
+        return <Link key={to} href={to} aria-label={label} aria-current={active ? 'page' : undefined}>
+          <Icon aria-hidden strokeWidth={2.5}/>
+        </Link>
+      })}
+    </nav>
   )
 }

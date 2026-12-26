@@ -3,8 +3,9 @@ export const metadata = {
   description: 'Выбранные направления работы: графика, системы, исследования и концепты.',
 }
 
-import ProjectGrid from '~~/archive/ProjectGrid'
+import {Suspense} from 'react'
+import Archive from '~~/archive/Archive'
 
 export default function ArchivePage() {
-  return <main className="min-h-screen bg-[#d8d8d8] px-[20px] pb-[20px]"><ProjectGrid /></main>
+  return <main className="px-[20px] pb-[20px]"><Suspense><Archive /></Suspense></main>
 }
