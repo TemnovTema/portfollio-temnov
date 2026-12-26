@@ -26,7 +26,7 @@ export const ITEMS: SocialsItem[] = [
     title: 'Homo Artificialis',
     link: '/archive/case-15',
     image: '/cases/homo-artificialis/cover.jpg',
-    caseImage: '/cases/homo-artificialis/poster.jpg',
+    caseImage: '/cases/homo-artificialis/apple.png',
     content: ['Короткометражный научно-фантастический фильм о взаимоотношениях творения и Создателя, рассказанный от лица искусственного интеллекта.'],
   },
   {

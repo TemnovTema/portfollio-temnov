@@ -71,7 +71,8 @@ export default function CaseStudy({slug, description, parts, sections}: CaseProp
         <figure className={styles.cover}>
           {project.image && (tempo ? ['Баланс задач и отдыха в одном приложении', 'Экран планировщика Темпо'] : ['']).map(alt => (
             <div key={alt}>
-              <Image src={project.caseImage ?? project.image!} alt={alt} width={2143} height={1270} sizes="(max-width: 850px) 100vw, 67vw" preload />
+              <Image src={project.caseImage ?? project.image!} className={project.caseImage ? styles.fullBleed : undefined}
+                alt={alt} width={2143} height={1270} sizes="(max-width: 850px) 100vw, 67vw" preload />
             </div>
           ))}
           {project.video && <video src={project.video} autoPlay muted loop playsInline controls />}
