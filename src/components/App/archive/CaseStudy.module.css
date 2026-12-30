@@ -2,24 +2,24 @@
   container-type: inline-size;
   --archive-column: 100cqi;
   display: grid;
-  gap: 10px;
+  gap: var(--spacing-gutter);
   grid-auto-rows: 1fr;
-  --pad: clamp(18px, 2vw, 36px);
+  --pad: clamp(20px, 2.5vw, 40px);
 }
 
 /* Match ProjectGrid's 3:4 cards, regardless of how many cells the row has. */
 @media (min-width: 40rem) {
-  .study { --archive-column: calc((100cqi - 10px) / 2); }
+  .study { --archive-column: calc((100cqi - var(--spacing-gutter)) / 2); }
 }
 @media (min-width: 64rem) {
-  .study { --archive-column: calc((100cqi - 20px) / 3); }
+  .study { --archive-column: calc((100cqi - 2 * var(--spacing-gutter)) / 3); }
 }
 
 .row {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--spacing-gutter);
   scroll-margin-top: calc(2rem + 10px);
 }
 
@@ -30,7 +30,7 @@
   min-height: calc(var(--archive-column) * 4 / 3);
   padding: var(--pad);
   gap: 20px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: #efefec;
 }
 
@@ -39,11 +39,11 @@
   display: grid;
   grid-column: span 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--spacing-gutter);
   padding: 0;
   background: transparent;
 }
-.cover div { position: relative; overflow: hidden; border-radius: 10px; background: linear-gradient(#fbfcfd, #fff5e9); }
+.cover div { position: relative; overflow: hidden; border-radius: var(--radius-card); background: linear-gradient(#fbfcfd, #fff5e9); }
 .cover img { position: absolute; width: 200%; max-width: none; height: 100%; object-fit: contain; }
 .cover div:last-child img { right: 0; }
 .intro h1 { font-size: clamp(54px, 6vw, 110px); line-height: 1; letter-spacing: -.06em; font-weight: 600; }
@@ -81,7 +81,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, 1fr);
   grid-auto-flow: column;
-  gap: var(--pad) calc(var(--pad) + 10px);
+  gap: var(--pad) calc(var(--pad) + var(--spacing-gutter));
 }
 .row nav h2 {
   grid-row: 1 / -1;
@@ -139,20 +139,20 @@
 .cover div:only-child, .cover video { grid-column: 1 / -1; background: #efefec; }
 .cover div:only-child img { width: 100%; }
 .cover img.fullBleed { object-fit: cover; object-position: 58% 40%; }
-.cover video { width: 100%; height: 100%; min-height: 0; border-radius: 10px; object-fit: contain; }
+.cover video { width: 100%; height: 100%; min-height: 0; border-radius: var(--radius-card); object-fit: contain; }
 .row .gallery {
   display: grid;
   padding: 0;
-  gap: 10px;
+  gap: var(--spacing-gutter);
   background: transparent;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
-.gallery figure { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #fafaf7; }
+.gallery figure { display: flex; flex-direction: column; border-radius: var(--radius-card); overflow: hidden; background: #fafaf7; }
 .gallery a { flex: 1; position: relative; width: 100%; }
 .gallery a:focus-visible { outline-offset: -3px; }
 .study .gallery:has(figure:only-child) { order: -1; }
 .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.gallery figcaption { padding: 12px 16px; font: 13px monospace; }
+.gallery figcaption { padding: 12px var(--pad) 18px; font: 13px monospace; }
 .copy p { white-space: pre-line; }
 .study .copy:only-child { display: grid; grid-template-columns: 1fr 1fr; align-content: space-between; }
 .study .copy:only-child > a { grid-column: 1 / -1; }
@@ -165,7 +165,7 @@
 .mini .row nav h2 { grid-column: 1; grid-row: 1; font-size: clamp(26px, 2.6vw, 64px); }
 .mini .row nav div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
 .mini .row nav a { min-height: 44px; }
-.mini .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mini .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-gutter); }
 .mini .body .row:has(> :nth-child(2)), .mini .body .row:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .mini .body .row:has(> :nth-child(2)) { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
 .mini .copy { gap: 24px; }

@@ -8,13 +8,13 @@ export const metadata = {
 
 function Stills({frames}: {frames: [string, string][]}) {
   return (
-    <div className="grid! grid-cols-1 min-[851px]:grid-cols-2 items-center gap-[10px]! bg-transparent! p-0!">
+    <div className="grid! grid-cols-1 min-[851px]:grid-cols-2 items-center gap-gutter! bg-transparent! p-0!">
       {frames.map(([file, alt], index) => {
         const wide = frames.length === 3 && index === 0
         return (
           <Image key={file} src={`/cases/homo-artificialis/${file}.jpg`} alt={alt}
             width={2480} height={1750} sizes={`(max-width: 850px) 100vw, ${wide ? '67vw' : '33vw'}`}
-            className={`h-auto w-full rounded-[10px] ${wide ? 'col-span-full' : ''}`} />
+            className={`h-auto w-full rounded-card ${wide ? 'col-span-full' : ''}`} />
         )
       })}
     </div>

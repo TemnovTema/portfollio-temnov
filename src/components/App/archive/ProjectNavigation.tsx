@@ -32,10 +32,10 @@ export default function ProjectNavigation() {
 
   return (
     <section aria-label="Навигация между проектами">
-        <nav className="grid grid-cols-1 gap-[10px] sm:grid-cols-3" aria-label="Перейти к соседнему проекту">
+        <nav className="grid grid-cols-1 gap-gutter sm:grid-cols-3" aria-label="Перейти к соседнему проекту">
           <Link
             href={previous.href}
-            className="group flex min-h-24 min-w-0 items-center gap-4 rounded-[10px] bg-[#efefec] px-5 py-4 text-black transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:col-span-2"
+            className="group flex min-h-24 min-w-0 items-center gap-4 rounded-card bg-[#efefec] px-5 py-4 text-black transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:col-span-2"
             aria-label={`Предыдущий проект: ${previous.title}`}
           >
             <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#d8d8d8]">
@@ -49,7 +49,7 @@ export default function ProjectNavigation() {
 
           <Link
             href={next.href}
-            className="group flex min-h-24 min-w-0 items-center justify-end gap-4 rounded-[10px] bg-[#efefec] px-5 py-4 text-right text-black transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="group flex min-h-24 min-w-0 items-center justify-end gap-4 rounded-card bg-[#efefec] px-5 py-4 text-right text-black transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             aria-label={`Следующий проект: ${next.title}`}
           >
             <div className="min-w-0">

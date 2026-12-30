@@ -109,15 +109,15 @@ export default function Archive() {
       {panel === 'search' && <input autoFocus type="search" aria-label="Поиск по названию или тегу"
         placeholder="Название или тег" value={query} onChange={e => setQuery(e.target.value)}/>}
     </div>
-    {!results.length ? <p className="text-center">Проекты не найдены</p>
+    {!results.length ? <p className="text-center text-white">Проекты не найдены</p>
       : view === 'folders' && !term ? (
-        <section aria-label="Папки проектов" className="grid grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-label="Папки проектов" className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3">
           {folders.map(f => <FolderCard key={f.id} {...f} open={() => select('grid', f.id)}/>)}
         </section>
       ) : view === 'list' ? (
-        <section aria-label="Список проектов" className="grid gap-[6px]">
+        <section aria-label="Список проектов" className="grid gap-gutter">
           {results.map(item => <Link key={item.slug} href={item.link ?? '/archive/' + item.slug}
-            className="flex items-center gap-4 rounded-[10px] bg-[#fafaf7] p-4 hover:bg-white">
+            className="flex items-center gap-4 rounded-3xl bg-[#fafaf7] p-4 hover:bg-white">
             <span className="grow text-xl">{item.title}</span>
             <span className="hidden font-mono text-sm sm:block">{tags(item)[0]}</span>
             <ArrowUpRight className="shrink-0"/>

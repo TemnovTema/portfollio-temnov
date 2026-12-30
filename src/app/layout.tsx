@@ -9,7 +9,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className="scroll-smooth">
-      <body className={`${suisseIntl.variable} ${geistMono.variable} bg-black text-white font-sans antialiased`}>
+      <body className={`${suisseIntl.variable} ${geistMono.variable} bg-[#000] text-white font-sans antialiased`}>
         {children}
 
       </body>

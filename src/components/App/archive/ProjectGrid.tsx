@@ -11,9 +11,9 @@ export default function ProjectGrid({featured = false, items = ITEMS}: {featured
     : items
 
   return (
-    <section aria-label={featured ? 'Избранные проекты' : 'Архив проектов'} className={`grid gap-[10px] grid-cols-1 ${featured ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+    <section aria-label={featured ? 'Избранные проекты' : 'Архив проектов'} className={`grid gap-gutter grid-cols-1 ${featured ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
       {projects.map(item => (
-        <Link key={item.slug} href={item.link ?? `/archive/${item.slug}`} className={`${styles.project} relative block aspect-[3/4] overflow-hidden rounded-[10px] bg-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2`}>
+        <Link key={item.slug} href={item.link ?? `/archive/${item.slug}`} className={`${styles.project} relative block aspect-[3/4] overflow-hidden rounded-card bg-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2`}>
           {item.image && <Image src={item.image} alt="" fill sizes={featured ? '(min-width:640px) 50vw, 100vw' : '(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw'} className="object-cover" />}
           {item.video && <video src={item.video} preload="metadata" muted playsInline className="absolute inset-0 size-full object-cover" />}
           <div className={`${styles.caption} ${styles.projectCaption}`}>

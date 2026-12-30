@@ -4,6 +4,11 @@
 @import '../assets/stylesheets/sugar-high.css' layer(base);
 @import '../assets/stylesheets/markdown.css' layer(base);
 
+@theme {
+  --spacing-gutter: 5px;
+  --radius-card: clamp(28px, 3.875vw, 50px);
+}
+
 ::selection {
   @apply bg-neutral-800;
 }
