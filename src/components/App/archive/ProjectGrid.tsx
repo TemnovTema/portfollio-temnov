@@ -18,25 +18,25 @@ function Caption({title, subtitle}: {title?: string; subtitle?: string}) {
 
 export default function ProjectGrid({featured = false, items = ITEMS}: {featured?: boolean; items?: typeof ITEMS}) {
   const projects = featured
-    ? ['case-2', 'case-1', 'case-3', 'case-4'].flatMap(slug => ITEMS.filter(item => item.slug === slug))
+    ? ['case-16', 'case-2', 'case-1', 'case-3', 'case-4'].flatMap(slug => ITEMS.filter(item => item.slug === slug))
     : items
+  const sizes = featured ? '(min-width:640px) 50vw, 100vw' : '(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw'
 
   return (
     <section aria-label={featured ? 'Избранные проекты' : 'Архив проектов'} className={`grid gap-gutter grid-cols-1 ${featured ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
-      {featured && (
-        <a href="https://poliana-ten.vercel.app/#top" className={`${card} col-span-full sm:aspect-[3/2]`}>
-          <Image src="/cases/it-polyana-gate.webp" alt="" fill sizes="100vw"
-            className="object-cover object-right sm:object-[80%_center]" />
-          <Caption title="Фестиваль «IT Поляна»" subtitle="Лендинг · Проморолик · Айдентика" />
-        </a>
-      )}
-      {projects.map(item => (
-        <Link key={item.slug} href={item.link ?? `/archive/${item.slug}`} className={card}>
-          {item.image && <Image src={item.image} alt="" fill sizes={featured ? '(min-width:640px) 50vw, 100vw' : '(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw'} className="object-cover" />}
-          {item.video && <video src={item.video} preload="metadata" muted playsInline className="absolute inset-0 size-full object-cover" />}
-          <Caption title={item.title} subtitle={intros[item.slug as keyof typeof intros]?.tags[0]} />
-        </Link>
-      ))}
+      {projects.map(item => {
+        const festival = item.slug === 'case-16'
+        const wide = featured && festival
+        const tags = intros[item.slug as keyof typeof intros]?.tags
+        return (
+          <Link key={item.slug} href={item.link ?? `/archive/${item.slug}`} className={wide ? `${card} col-span-full sm:aspect-[3/2]` : card}>
+            {item.image && <Image src={item.image} alt="" fill sizes={wide ? '100vw' : sizes}
+              className={`object-cover ${festival ? 'object-right' : ''} ${wide ? 'sm:object-[80%_center]' : ''}`} />}
+            {item.video && <video src={item.video} preload="metadata" muted playsInline className="absolute inset-0 size-full object-cover" />}
+            <Caption title={item.title} subtitle={wide ? tags.slice(0, 3).join(' · ') : tags?.[0]} />
+          </Link>
+        )
+      })}
     </section>
   )
 }

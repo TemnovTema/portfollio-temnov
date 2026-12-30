@@ -13,8 +13,8 @@ import styles from './Archive.module.css'
 // The first case supplies the cover; previews and feeds retain archive order.
 const folders = [
   {id: 'product', name: 'Продукт', cases: [2, 1, 3, 4]},
-  {id: 'webcoding', name: 'Webcoding', cases: [8, 7, 9, 10, 14]},
-  {id: 'branding', name: 'Брендинг', cases: [13, 12]},
+  {id: 'webcoding', name: 'Webcoding', cases: [8, 7, 9, 10, 14, 16]},
+  {id: 'branding', name: 'Брендинг', cases: [13, 12, 16]},
   {id: 'experiments', name: 'Эксперименты', cases: [10, 6, 11]},
   {id: 'video', name: 'Генерация видео', cases: [15]},
   {id: 'other', name: 'Другое', cases: [11, 14]},
@@ -44,7 +44,7 @@ function FolderCard({name, items, cover, open}: {name: string; items: SocialsIte
     <span className={styles.previews} aria-hidden>
       {items.slice(0, 4).map(item => (
         <span key={item.slug}>
-          {item.image && <Image src={item.image} alt="" fill sizes="(min-width:1024px) 22vw, 65vw" className="object-cover"/>}
+          {item.image && <Image src={item.image} alt="" fill sizes="(min-width:1024px) 22vw, 65vw" className={`object-cover ${item.slug === 'case-16' ? 'object-right' : ''}`}/>}
           {item.video && <video src={item.video} muted playsInline preload="metadata" className="size-full object-cover"/>}
         </span>
       ))}

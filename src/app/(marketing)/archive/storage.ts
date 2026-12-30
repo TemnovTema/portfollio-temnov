@@ -21,6 +21,15 @@ export type SocialsItem = {
 
 export const ITEMS: SocialsItem[] = [
   {
+    slug: 'case-16',
+    source: 'launches',
+    title: 'Фестиваль «IT Поляна»',
+    link: '/archive/case-16',
+    image: '/cases/it-polyana-gate.webp',
+    caseImage: '/cases/it-polyana-stage.webp',
+    content: ['Концепт фестиваля технологий и музыки на берегу Оки. За три дня гости успевают собрать прототип, послушать лекции под соснами и потанцевать у сцены.'],
+  },
+  {
     slug: 'case-15',
     source: 'product',
     title: 'Homo Artificialis',
