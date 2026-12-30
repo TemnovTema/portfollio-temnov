@@ -33,13 +33,8 @@ const sections = [
     label: 'Лендинг',
     title: 'С чего начать поездку',
     text: 'На первом экране — место, даты и кнопка «Смотреть программу». Дальше гость может прикинуть маршрут до Тарусы, найти кемпинг на карте, выбрать билет и свериться со списком вещей для поездки.',
-    content: (
-      <video controls playsInline preload="none" poster="/cases/it-polyana-landing.jpg"
-        className="aspect-video w-full self-center bg-black! p-0!" aria-label="Демонстрация лендинга «IT Поляна»">
-        <source src="/cases/it-polyana-landing.mp4" type="video/mp4"/>
-        <a href="/cases/it-polyana-landing.mp4">Открыть видео о лендинге</a>
-      </video>
-    ),
+    content: <Image src="/cases/it-polyana-landing.jpg" alt="Первый экран лендинга с логотипом фестиваля на траве"
+      width={1440} height={900} sizes="(max-width: 850px) 100vw, 67vw" className="h-auto w-full self-center p-0!" />,
   },
   {
     id: 'schedule',

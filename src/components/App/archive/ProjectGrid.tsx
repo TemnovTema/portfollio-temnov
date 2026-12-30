@@ -5,7 +5,7 @@ import {ITEMS} from '@/app/archive/storage'
 import intros from './caseIntros.json'
 import styles from './Archive.module.css'
 
-const card = `${styles.project} relative block aspect-[3/4] overflow-hidden rounded-card bg-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2`
+const card = `${styles.project} relative block overflow-hidden rounded-card focus-visible:outline-2 focus-visible:outline-offset-2`
 
 function Caption({title, subtitle}: {title?: string; subtitle?: string}) {
   return (
@@ -26,14 +26,17 @@ export default function ProjectGrid({featured = false, items = ITEMS}: {featured
     <section aria-label={featured ? 'Избранные проекты' : 'Архив проектов'} className={`grid gap-gutter grid-cols-1 ${featured ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
       {projects.map(item => {
         const festival = item.slug === 'case-16'
-        const wide = featured && festival
+        const demo = featured && item.demo
         const tags = intros[item.slug as keyof typeof intros]?.tags
         return (
-          <Link key={item.slug} href={item.link ?? `/archive/${item.slug}`} className={wide ? `${card} col-span-full sm:aspect-[3/2]` : card}>
-            {item.image && <Image src={item.image} alt="" fill sizes={wide ? '100vw' : sizes}
-              className={`object-cover ${festival ? 'object-right' : ''} ${wide ? 'sm:object-[80%_center]' : ''}`} />}
+          <Link key={item.slug} href={item.link ?? `/archive/${item.slug}`}
+            className={`${card} ${demo ? `col-span-full ${styles.demoCard}` : 'aspect-[3/4] bg-neutral-300'}`}>
+            {demo ? (
+              <video {...demo} autoPlay muted loop playsInline aria-hidden className="aspect-video w-full object-cover" />
+            ) : item.image && <Image src={item.image} alt="" fill sizes={sizes}
+              className={`object-cover ${festival ? 'object-right' : ''}`} />}
             {item.video && <video src={item.video} preload="metadata" muted playsInline className="absolute inset-0 size-full object-cover" />}
-            <Caption title={item.title} subtitle={wide ? tags.slice(0, 3).join(' · ') : tags?.[0]} />
+            <Caption title={item.title} subtitle={demo ? tags?.slice(0, 3).join(' · ') : tags?.[0]} />
           </Link>
         )
       })}

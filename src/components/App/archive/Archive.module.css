@@ -119,6 +119,10 @@
   transition-delay: var(--delay, 0ms);
 }
 .project { container-type: inline-size; }
+.demoCard { background: #102c1c; }
+@media (max-width: 639px) {
+  .demoCard .projectCaption { position: relative; margin-top: -24px; }
+}
 .project .projectCaption {
   inset: auto 0 0;
   padding: 24px max(5%, var(--radius-card) * .65) max(20px, var(--radius-card) * .5);

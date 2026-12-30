@@ -15,6 +15,7 @@ export type SocialsItem = {
   content: string[]
   image?: string
   caseImage?: string
+  demo?: {src: string; poster: string}
   video?: string
   gallery?: string[]
 }
@@ -26,7 +27,7 @@ export const ITEMS: SocialsItem[] = [
     title: 'Фестиваль «IT Поляна»',
     link: '/archive/case-16',
     image: '/cases/it-polyana-gate.webp',
-    caseImage: '/cases/it-polyana-stage.webp',
+    demo: {src: '/cases/it-polyana-landing.mp4', poster: '/cases/it-polyana-landing.jpg'},
     content: ['Концепт фестиваля технологий и музыки на берегу Оки. За три дня гости успевают собрать прототип, послушать лекции под соснами и потанцевать у сцены.'],
   },
   {
