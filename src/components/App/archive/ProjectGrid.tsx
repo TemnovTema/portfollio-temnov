@@ -33,6 +33,9 @@ export default function ProjectGrid({featured = false, items = ITEMS}: {featured
             className={`${card} ${demo ? `col-span-full ${styles.demoCard}` : 'aspect-[3/4] bg-neutral-300'}`}>
             {demo ? (
               <video {...demo} autoPlay muted loop playsInline aria-hidden className="aspect-video w-full object-cover" />
+            ) : item.preview ? (
+              <video src={item.preview} poster={item.image} autoPlay muted loop playsInline aria-hidden
+                className="absolute inset-0 size-full object-cover object-center" />
             ) : item.image && <Image src={item.image} alt="" fill sizes={sizes}
               className={`object-cover ${festival ? 'object-right' : ''}`} />}
             {item.video && <video src={item.video} preload="metadata" muted playsInline className="absolute inset-0 size-full object-cover" />}

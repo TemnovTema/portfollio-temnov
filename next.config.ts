@@ -18,9 +18,12 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ['next-mdx-remote'],
   async redirects() {
-    return ['concepts', 'graphics', 'vibecode'].map(category => ({
-      source: `/archive/${category}`, destination: '/archive', permanent: true,
-    }))
+    return [
+      ...['concepts', 'graphics', 'vibecode'].map(category => ({
+        source: `/archive/${category}`, destination: '/archive', permanent: true,
+      })),
+      {source: '/archive/case-:id(7|8|9)', destination: '/archive/case-17', permanent: true},
+    ]
   },
   async headers() {
     return [

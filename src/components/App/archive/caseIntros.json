@@ -1,4 +1,8 @@
 {
+  "case-17": {
+    "tags": ["Веб-кодинг", "Типографика", "Плакаты", "Blender", "Motion Design"],
+    "links": [["Открыть все 6 проектов", "https://portfolio-nine-iota-19.vercel.app/"]]
+  },
   "case-16": {
     "tags": ["Лендинг", "Проморолик", "Айдентика", "Веб-дизайн", "CAS Dev", "Motion Design", "Генерация видео"],
     "links": [
@@ -173,51 +177,6 @@
       [
         "Открыть проект",
         "https://toxichnik.vercel.app"
-      ]
-    ]
-  },
-  "case-7": {
-    "facts": [],
-    "tags": [
-      "Учебный проект",
-      "НИУ ВШЭ",
-      "Типографика",
-      "HTML / CSS / JS"
-    ],
-    "links": [
-      [
-        "Открыть проект",
-        "https://temnovtema.github.io/PTMONO.project/"
-      ]
-    ]
-  },
-  "case-8": {
-    "facts": [],
-    "tags": [
-      "Учебный проект",
-      "НИУ ВШЭ",
-      "Интерактивный плакат",
-      "HTML / CSS / JS"
-    ],
-    "links": [
-      [
-        "Открыть проект",
-        "https://temnovtema.github.io/samurai3modul/"
-      ]
-    ]
-  },
-  "case-9": {
-    "facts": [],
-    "tags": [
-      "Учебный проект",
-      "НИУ ВШЭ",
-      "Веб-плакат",
-      "HTML / CSS / JS"
-    ],
-    "links": [
-      [
-        "Открыть проект",
-        "https://temnovtema.github.io/dzen.poster.m2/"
       ]
     ]
   },

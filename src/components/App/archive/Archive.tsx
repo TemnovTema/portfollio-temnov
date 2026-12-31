@@ -13,7 +13,7 @@ import styles from './Archive.module.css'
 // The first case supplies the cover; previews and feeds retain archive order.
 const folders = [
   {id: 'product', name: 'Продукт', cases: [2, 1, 3, 4]},
-  {id: 'webcoding', name: 'Webcoding', cases: [8, 7, 9, 10, 14, 16]},
+  {id: 'webcoding', name: 'Webcoding', cases: [17, 10, 14, 16]},
   {id: 'branding', name: 'Брендинг', cases: [13, 12, 16]},
   {id: 'experiments', name: 'Эксперименты', cases: [10, 6, 11]},
   {id: 'video', name: 'Генерация видео', cases: [15]},

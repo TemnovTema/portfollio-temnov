@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 
 const PROJECTS = [
+  {href: '/archive/case-17', title: 'Сделано за первый курс'},
   {href: '/archive/case-16', title: 'Фестиваль «IT Поляна»'},
   {href: '/archive/case-15', title: 'Homo Artificialis'},
   {href: '/archive/case-1', title: 'KODO. Сообщество о вайбкодинге'},
@@ -12,9 +13,6 @@ const PROJECTS = [
   {href: '/archive/case-3', title: 'DZEN'},
   {href: '/archive/case-4', title: 'Портфолио как цифровой продукт'},
   {href: '/archive/case-6', title: 'Токсичник'},
-  {href: '/archive/case-7', title: 'PT Mono'},
-  {href: '/archive/case-8', title: 'Путь самурая'},
-  {href: '/archive/case-9', title: 'Веб-плакат DZEN'},
   {href: '/archive/case-10', title: 'Интерактивная веб-новелла'},
   {href: '/archive/case-11', title: 'Слушай текст'},
   {href: '/archive/case-12', title: 'Серия плакатов. Дзен'},

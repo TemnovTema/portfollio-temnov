@@ -71,7 +71,7 @@ export default function CaseStudy({slug, description, parts, sections}: CaseProp
         <figure className={styles.cover}>
           {project.demo ? (
             <video {...project.demo} autoPlay muted loop playsInline className={styles.demo}
-              aria-label={`Демонстрация лендинга: ${project.title}`} />
+              aria-label={`Видео: ${project.title}`} />
           ) : project.image && (tempo ? ['Баланс задач и отдыха в одном приложении', 'Экран планировщика Темпо'] : ['']).map(alt => (
             <div key={alt}>
               <Image src={project.caseImage ?? project.image!} className={project.caseImage ? styles.fullBleed : undefined}

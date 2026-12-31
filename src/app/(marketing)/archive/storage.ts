@@ -15,12 +15,23 @@ export type SocialsItem = {
   content: string[]
   image?: string
   caseImage?: string
-  demo?: {src: string; poster: string}
+  demo?: {src: string; poster: string; controls?: boolean}
+  preview?: string
   video?: string
   gallery?: string[]
 }
 
 export const ITEMS: SocialsItem[] = [
+  {
+    slug: 'case-17',
+    source: 'systems',
+    title: 'Сделано за первый курс',
+    link: '/archive/case-17',
+    image: '/cases/first-year/cover.jpg',
+    preview: '/cases/first-year/preview.mp4',
+    demo: {src: '/cases/first-year/showreel.mp4', poster: '/cases/first-year/showreel.jpg', controls: true},
+    content: ['В 2024–2025 году на первом курсе Школы дизайна НИУ ВШЭ я учился верстать, оживлял плакаты и придумал школу самураев. Шесть веб-проектов собрал на одном сайте.'],
+  },
   {
     slug: 'case-16',
     source: 'launches',
@@ -92,39 +103,6 @@ export const ITEMS: SocialsItem[] = [
     content: [
       'Интерактивная цифровая инсталляция, где злой комментарий переводится из сетевой среды в физический объект и становится частью исследовательского ритуала.',
       'Проект строится на стыке веб-опыта, 3D-сцены и объектного высказывания о том, как агрессия оседает, накапливается и формирует собственную экосистему.',
-    ],
-  },
-  {
-    slug: 'case-7',
-    source: 'systems',
-    title: 'PT Mono',
-    image: '/cases/vibecode/pt-mono.png',
-    link: '/archive/case-7',
-    content: [
-      'Продуктовый лендинг о шрифте PT Mono, собранный как ясный цифровой рассказ о ритме, данных и интерфейсной строгости.',
-      'Проект переводит типографическую тему в веб-формат с акцентом на структуру, характер гарнитуры и ее практическое применение.',
-    ],
-  },
-  {
-    slug: 'case-8',
-    source: 'research',
-    title: 'Путь самурая',
-    image: '/cases/vibecode/samurai.png',
-    link: '/archive/case-8',
-    content: [
-      'Интерактивный веб-постер, где история строится через три состояния: действие, дыхание и след.',
-      'Проект соединяет сценографию, ритм и ритуальные интеракции, превращая просмотр в последовательное прохождение.',
-    ],
-  },
-  {
-    slug: 'case-9',
-    source: 'systems',
-    title: 'Веб-плакат',
-    image: '/cases/vibecode/web-poster.png',
-    link: '/archive/case-9',
-    content: [
-      'Промо-сайт дня открытых дверей школы DZEN, собранный как масштабный цифровой плакат о современных восточных практиках.',
-      'Крупная типографика, монохромная фотография и интерактивная завеса из японских знаков связывают айдентику события с поведением страницы.',
     ],
   },
   {
